@@ -1,0 +1,63 @@
+
+<style>
+  .monkey-stage {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    background: #e8f5e9;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .info {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #2e7d32;
+    font-size: 15px;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    font-family: var(--font-sans);
+  }
+  #monkey {
+    position: absolute;
+    font-size: 5rem;
+    line-height: 1;
+    pointer-events: none;
+    will-change: transform;
+    top: 0; left: 0;
+  }
+</style>
+
+<div class="monkey-stage" id="stage">
+  <div class="info">Fareyi hareket ettir ve maymunu gözlemle! 🍌</div>
+  <div id="monkey">🐒</div>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const monkey = document.getElementById('monkey');
+
+  const rect = stage.getBoundingClientRect();
+  let mouseX = rect.width / 2;
+  let mouseY = rect.height / 2;
+  let monkeyX = mouseX;
+  let monkeyY = mouseY;
+
+  stage.addEventListener('mousemove', (e) => {
+    const r = stage.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    mouseY = e.clientY - r.top;
+  });
+
+  function animate() {
+    monkeyX += (mouseX - monkeyX) * 0.08;
+    monkeyY += (mouseY - monkeyY) * 0.08;
+    const scaleX = mouseX < monkeyX ? -1 : 1;
+    monkey.style.transform = `translate(${monkeyX - 40}px, ${monkeyY - 40}px) scaleX(${scaleX})`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
